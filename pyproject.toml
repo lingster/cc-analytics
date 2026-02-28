@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crowdcent-analytics"
+version = "0.1.0"
+description = "CrowdCent leaderboard scraper and analytics CLI"
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31.0",
+    "beautifulsoup4>=4.12.0",
+    "typer[all]>=0.12.0",
+    "rich>=13.0.0",
+]
+
+[project.scripts]
+crowdcent = "crowdcent_analytics.cli.main:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["crowdcent_analytics*"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+    "pytest-playwright>=0.7.2",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# default browser for playwright tests
+addopts = "--browser chromium"
